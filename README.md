@@ -2,24 +2,24 @@
 
 협업 웹사이트의 회원가입·로그인 기반입니다.
 
-## 다른 PC에서 학습·작업 이어가기
+## 학습 사이트는 별도 저장소에서 관리
 
-- [대화 진도·설명 방식·학습 사이트 요구사항 인수인계](docs/HANDOFF.md)
-- [호출·반환·화면 변화 그림 3개](docs/study/auth-flow-diagrams.md)
-- [설계 트레이드오프·필기·면접 학습 노트](docs/portfolio/case_studies/auth-design-study.md)
+코드·영어·일본어 공부 화면은 [flow-study](https://github.com/seopyi/flow-study)로 분리했습니다. Windows 폴더는 `C:\Androidapp_Project_Personal\flow-study`입니다. 실행·Docker·개인 메모·백업 안내는 [학습실 README](https://github.com/seopyi/flow-study#readme)를 따릅니다. 로컬 주소는 **http://localhost:2010/** 그대로입니다.
 
-[Flow 학습실](study/README.md)은 `study/`의 별도 앱입니다. 실제 코드 18개에 연결한 3개 주제·10개 정상/실패 경로에서 호출·반환·다음 코드, 설계 설명과 필기를 볼 수 있습니다.
+이 저장소는 공부 대상 Flow 협업 앱의 프론트·서버를 관리합니다. 학습실은 지정한 실제 코드 18개와 원본 버전을 보관해 독립적으로 빌드합니다. 이곳의 코드를 바꾼 뒤 공부 자료에도 반영하려면 학습실 폴더에서 실행합니다.
 
-```powershell
-npm install
-npm run study:start  # 빌드·검사 후 백그라운드 실행, http://localhost:2010/
-npm run study:stop   # 학습실 서버만 종료
-npm run study       # 개발 모드, 먼저 study:stop으로 같은 포트 서버 종료
+```sh
+npm run sync:flow -- ../flow-code-lab
+npm run build
 ```
 
-패드는 같은 네트워크에서 시작 도구가 표시하는 PC의 IPv4 주소와 포트 2010으로 접속합니다. 브라우저 메모는 기기 간 자동 동기화되지 않으므로 내보내기·가져오기를 사용합니다. 자세한 실행·검증·소스 갱신 방법은 학습실 README에 있습니다.
+학습 설명의 의미도 원본과 대조해 검토합니다. 기존 `study/` workspace와 학습용 Docker 설정은 새 저장소로 옮겼습니다.
 
-새 대화에서는 AGENTS.md와 인수인계 문서를 먼저 읽고 실제 소스와 대조합니다. Git으로 소스를 가져와도 제외된 로컬 설정·DB·세션·설치 파일은 함께 이동하지 않습니다. 학습실은 기존 Flow의 Spring·MySQL 없이도 열 수 있습니다. 기존 협업 앱 실행은 아래 안내를 따릅니다.
+- [현재 분리 상태와 이전 학습 진도](docs/HANDOFF.md)
+- [호출·반환·화면 변화 그림](docs/study/auth-flow-diagrams.md)
+- [설계·필기·면접 학습 노트](docs/portfolio/case_studies/auth-design-study.md)
+
+새 대화에서는 AGENTS.md와 인수인계 문서를 먼저 읽습니다. Git으로 소스를 받아도 제외된 로컬 설정·DB·세션은 함께 이동하지 않습니다. 협업 앱 실행은 아래 안내를 따릅니다.
 
 ## 기술 스택
 

@@ -24,11 +24,11 @@
 
 ## Decision / Trade-offs
 
-같은 npm workspace에 [study](../../study/package.json)를 추가했다. React·TypeScript·Vite와 CSS를 사용하고 새 데이터 API·DB는 만들지 않았다. 단계 선택은 React 상태와 URL hash, 다이어그램은 DOM 버튼과 SVG 연결선을 사용한다. 별도 그래프 패키지나 외부 이미지·글꼴 다운로드에 의존하지 않는다.
+같은 npm workspace에 [study](https://github.com/seopyi/flow-study/blob/main/package.json)를 추가했다. React·TypeScript·Vite와 CSS를 사용하고 새 데이터 API·DB는 만들지 않았다. 단계 선택은 React 상태와 URL hash, 다이어그램은 DOM 버튼과 SVG 연결선을 사용한다. 별도 그래프 패키지나 외부 이미지·글꼴 다운로드에 의존하지 않는다.
 
 로컬 2010에서 개발하거나 정적 빌드 결과를 Node 정적 서버로 제공한다. 이는 학습 콘텐츠를 제공하는 파일 서버이며 계정·메모용 백엔드 API는 아니다. 기존 Flow의 2005·2006은 유지한다. 외부 Sites 등록·호스팅은 사용자가 요청한 로컬/Git 작업 범위에 포함하지 않았다.
 
-[소스 생성 도구](../../study/scripts/sources.mjs)는 명시한 18개 파일만 빌드 입력으로 만든다. 각 단계의 문자열 앵커로 실제 줄을 찾고 코드 변경에 따라 위치를 갱신한다. 설명과 호출 경로는 검토해 작성한 데이터이며 AST 분석·런타임 계측·Java 프레임워크 내부 코드 자동 추출은 아니다. 앵커가 남아 있어도 설명 의미가 맞는지는 사람이 검토해야 한다.
+[소스 생성 도구](https://github.com/seopyi/flow-study/blob/main/scripts/sources.mjs)는 명시한 18개 파일만 빌드 입력으로 만든다. 각 단계의 문자열 앵커로 실제 줄을 찾고 코드 변경에 따라 위치를 갱신한다. 설명과 호출 경로는 검토해 작성한 데이터이며 AST 분석·런타임 계측·Java 프레임워크 내부 코드 자동 추출은 아니다. 앵커가 남아 있어도 설명 의미가 맞는지는 사람이 검토해야 한다.
 
 메모·읽음은 localStorage, 기기 이동은 확인 후 JSON 가져오기·내보내기로 처리한다. 서버 관리가 없지만 기기·주소·브라우저 간 자동 동기화가 없고 브라우저 데이터 삭제 시 손실될 수 있다. 동기화 서버나 계정 기능은 추후 별도 판단이다.
 
@@ -38,20 +38,20 @@
 
 ## Implementation
 
-- [학습 경로](../../study/src/lessons.ts): 3개 주제·10개 시나리오·공유 단계 포함 고유 단계 78개. 정상 경로 단계 수는 가입 38, 로그인 33, 세션 확인 16이다.
-- [학습 화면](../../study/src/App.tsx): 호출·반환 연결선, 실제 코드 강조·전체 파일, 입력·결과·다음 실행, 설계 탭, 관련 주제로 이동, 메모·읽음·가져오기·내보내기.
-- [소스 위치](../../study/src/model.ts): 실제 파일 문자열로 위치를 찾아 행 번호 생성. 같은 문장이 logout과 establish에 반복되는 경우 scope로 구분.
-- [설계 설명](../../study/src/designs.ts): 계층·DI·DTO·UNIQUE·트랜잭션·세션·해시 갱신·오류·프론트 상태의 비용과 경계.
-- [학습 기록](../../study/src/storage.ts): 버전·형식·크기·항목 검사 후 확인된 파일을 합친다. 같은 항목은 가져온 메모로 대체하고 읽음은 합집합.
-- [실행 도구](../../scripts/study.ps1): 숨김 백그라운드 실행, 프로젝트 경로와 Node 명령을 확인한 PID만 종료. 실행 정보·로그는 제외된 data/runtime에 저장.
-- [파일 서버](../../study/scripts/serve.mjs): study/dist만 GET/HEAD로 제공. .env·DB·원본 디렉터리를 런타임에 임의 조회하는 API 없음.
+- [학습 경로](https://github.com/seopyi/flow-study/blob/main/src/lessons.ts): 3개 주제·10개 시나리오·공유 단계 포함 고유 단계 78개. 정상 경로 단계 수는 가입 38, 로그인 33, 세션 확인 16이다.
+- [학습 화면](https://github.com/seopyi/flow-study/blob/main/src/App.tsx): 호출·반환 연결선, 실제 코드 강조·전체 파일, 입력·결과·다음 실행, 설계 탭, 관련 주제로 이동, 메모·읽음·가져오기·내보내기.
+- [소스 위치](https://github.com/seopyi/flow-study/blob/main/src/model.ts): 실제 파일 문자열로 위치를 찾아 행 번호 생성. 같은 문장이 logout과 establish에 반복되는 경우 scope로 구분.
+- [설계 설명](https://github.com/seopyi/flow-study/blob/main/src/designs.ts): 계층·DI·DTO·UNIQUE·트랜잭션·세션·해시 갱신·오류·프론트 상태의 비용과 경계.
+- [학습 기록](https://github.com/seopyi/flow-study/blob/main/src/storage.ts): 버전·형식·크기·항목 검사 후 확인된 파일을 합친다. 같은 항목은 가져온 메모로 대체하고 읽음은 합집합.
+- [실행 도구](https://github.com/seopyi/flow-study/blob/main/scripts/study.ps1): 숨김 백그라운드 실행, 프로젝트 경로와 Node 명령을 확인한 PID만 종료. 실행 정보·로그는 제외된 data/runtime에 저장.
+- [파일 서버](https://github.com/seopyi/flow-study/blob/main/scripts/serve.mjs): study/dist만 GET/HEAD로 제공. .env·DB·원본 디렉터리를 런타임에 임의 조회하는 API 없음.
 
 ## Verification / Result
 
 2026-10-15 수행한 현재 검증:
 
 - `npm run study:build`: 실제 소스 생성, TypeScript 검사, 아래 테스트 10개, Vite 빌드 성공. 소스 앵커 불일치도 빌드 단계에서 실패하도록 연결했다.
-- [Node 테스트](../../study/test/content.test.ts): 10개 통과. 실제 앵커·설계 연결, 중복 없는 경로와 관련 링크, 반복 문장의 함수 범위, 잘못된 입력의 조기 종료, 중복 가입과 인증 실패의 경로 중단, Service 반환 뒤 인증 순서, 세션 복원의 미인증 경계, 포함 소스의 허용 목록, 북마크 복구, 백업 형식·병합 확인.
+- [Node 테스트](https://github.com/seopyi/flow-study/blob/main/test/content.test.ts): 10개 통과. 실제 앵커·설계 연결, 중복 없는 경로와 관련 링크, 반복 문장의 함수 범위, 잘못된 입력의 조기 종료, 중복 가입과 인증 실패의 경로 중단, Service 반환 뒤 인증 순서, 세션 복원의 미인증 경계, 포함 소스의 허용 목록, 북마크 복구, 백업 형식·병합 확인.
 - 기존 프론트의 TypeScript 검사 성공. 기존 백엔드 인증 테스트는 이 작업에서 다시 실행하지 않았다.
 - 브라우저에서 Controller 호출의 실제 줄, 중복 이메일 실패 경로, 해시 갱신 경쟁 실패, 세션 만료의 Controller 이전 401을 확인했다.
 - 임시 메모·읽음 표시가 새로고침 뒤 복원됨을 확인하고 임시 내용을 UI에서 지웠다. 합성 JSON의 가져오기 확인·병합·목록 표시와 내보내기 다운로드도 확인했다.

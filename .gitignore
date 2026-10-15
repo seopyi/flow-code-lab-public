@@ -8,6 +8,4 @@ frontend/dist/
 backend/target/
 backend/src/main/resources/static/
 backend/.env
-study/dist/
-study/src/generated/
 flow-study-*.json

@@ -1,7 +1,0 @@
-{
-  "version": 1,
-  "notes": {
-    "signup/form": "[동작 확인용 임시 필기] 제출 이벤트가 submit 함수를 호출한다."
-  },
-  "read": []
-}
