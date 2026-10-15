@@ -1,0 +1,28 @@
+{
+  "name": "flow-collaboration",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["frontend", "study"],
+  "type": "module",
+  "description": "React·Spring Boot·MySQL 기반 협업 웹사이트",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "pwsh -NoProfile -File scripts/run.ps1 -Mode start",
+    "dev": "pwsh -NoProfile -File scripts/run.ps1 -Mode dev",
+    "stop": "pwsh -NoProfile -File scripts/run.ps1 -Mode stop",
+    "build": "pwsh -NoProfile -File scripts/run.ps1 -Mode build",
+    "test": "pwsh -NoProfile -File scripts/run.ps1 -Mode test",
+    "check": "npm --prefix frontend run check",
+    "study": "npm run dev --workspace flow-study",
+    "study:build": "npm run build --workspace flow-study",
+    "study:check": "npm run check --workspace flow-study",
+    "study:test": "npm run test --workspace flow-study",
+    "study:preview": "npm run preview --workspace flow-study",
+    "study:start": "npm run study:build && pwsh -NoProfile -File scripts/study.ps1 -Mode start",
+    "study:stop": "pwsh -NoProfile -File scripts/study.ps1 -Mode stop",
+    "study:status": "pwsh -NoProfile -File scripts/study.ps1 -Mode status",
+    "db:start": "pwsh -NoProfile -File scripts/mysql.ps1",
+    "db:stop": "pwsh -NoProfile -File scripts/mysql.ps1 -Stop"
+  },
+  "devDependencies": { "mysql2": "^3.15.0" }
+}

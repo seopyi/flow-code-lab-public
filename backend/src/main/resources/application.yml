@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:2005}
+  address: ${HOST:127.0.0.1}
+  servlet:
+    session:
+      timeout: 1d
+spring:
+  application:
+    name: flow
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/flow?connectionTimeZone=UTC}
+    username: ${DB_USERNAME:flow}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  session:
+    timeout: 1d
+    jdbc:
+      initialize-schema: never
+app:
+  origin: ${APP_ORIGIN:http://localhost:2005}
