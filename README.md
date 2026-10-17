@@ -107,3 +107,7 @@ npm run build # 프론트와 Spring 실행 JAR 빌드
 - [최초 Node 인증 기반](docs/decision_log/2026-10-08-local-auth-foundation.md)
 - [최종 Spring 스택 선택 및 검증](docs/decision_log/2026-10-08-spring-stack-selection.md)
 - [승인된 전환 계획](docs/refactoring/2026-10-08-react-spring-mysql.md)
+
+## 기여와 Git 관리
+
+브랜치·기능별 커밋·PR·병합은 [Git 작업 규칙](docs/git-workflow.md)을 따릅니다. PR 자동 검사와 템플릿을 제공하며 기존 원격 이력은 보존합니다.
