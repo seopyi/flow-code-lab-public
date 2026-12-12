@@ -15,10 +15,6 @@ npm run build
 
 학습 설명의 의미도 원본과 대조해 검토합니다. 기존 `study/` workspace와 학습용 Docker 설정은 새 저장소로 옮겼습니다.
 
-- [현재 분리 상태와 이전 학습 진도](docs/HANDOFF.md)
-- [호출·반환·화면 변화 그림](docs/study/auth-flow-diagrams.md)
-- [설계·필기·면접 학습 노트](docs/portfolio/case_studies/auth-design-study.md)
-
 새 대화에서는 AGENTS.md와 인수인계 문서를 먼저 읽습니다. Git으로 소스를 받아도 제외된 로컬 설정·DB·세션은 함께 이동하지 않습니다. 협업 앱 실행은 아래 안내를 따릅니다.
 
 ## 기술 스택
